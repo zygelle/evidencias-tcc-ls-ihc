@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linguagem Simples na prática · Catálogo de exemplos</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%233c4a3f%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Arial%22 font-size=%2215%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22%3ELS%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Telas criadas por estudantes de Interação Humano-Computador, analisadas com o Guia de Linguagem Simples da ABEP-TIC.">
+<style>
+  :root {
+    --fundo: #f4f3ef;
+    --superficie: #ffffff;
+    --texto: #1c1d1b;
+    --texto-2: #55574f;
+    --borda: #dedcd4;
+    --escuro: #3c4a3f;
+    --foco: #1f5fbf;
+    --bom: #2f7d4f;    --bom-fundo: #e5f3ea;
+    --parcial: #8a5a00; --parcial-fundo: #fbf0d9;
+    --nao: #b3261e;    --nao-fundo: #fbe7e5;
+    --raio: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--fundo); color: var(--texto);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+  .pular { position: absolute; left: -9999px; top: 0; background: var(--escuro); color: #fff; padding: .5rem 1rem; z-index: 10; }
+  .pular:focus { left: 1rem; top: 1rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .pagina { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+  header.topo { padding: 2.5rem 0 1.5rem; }
+  .sobretitulo { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-2); margin: 0 0 .5rem; }
+  h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.1; margin: 0 0 .9rem; letter-spacing: -.01em; }
+  .lead { max-width: 46rem; font-size: 1.08rem; color: var(--texto-2); margin: 0 0 1.1rem; }
+  .definicao { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+  .definicao li { background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; padding: .35rem .85rem; font-size: .92rem; }
+  .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 0; }
+  .numeros div { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); padding: .9rem 1rem; }
+  .numeros dt { font-size: .9rem; color: var(--texto-2); }
+  .numeros dd { margin: 0; font-size: 1.8rem; font-weight: 700; line-height: 1.1; }
+  .numeros { display: grid; }
+  .numeros div { display: flex; flex-direction: column-reverse; }
+
+  .abas { display: flex; gap: .25rem; border-bottom: 1px solid var(--borda); margin-top: 1.75rem; }
+  .abas button {
+    font: inherit; background: none; border: 0; padding: .7rem .8rem; cursor: pointer; color: var(--texto-2);
+    border-bottom: 3px solid transparent; margin-bottom: -1px;
+  }
+  .abas button[aria-selected="true"] { color: var(--texto); font-weight: 600; border-bottom-color: var(--escuro); }
+
+  main { padding: 1.5rem 0 3rem; }
+  .filtros { display: grid; gap: .6rem; margin-bottom: .9rem; }
+  .filtros fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+  .filtros legend { font-size: .85rem; color: var(--texto-2); padding: 0; margin-bottom: .35rem; width: 100%; }
+  .chip {
+    font: inherit; font-size: .92rem; background: var(--superficie); color: var(--texto); border: 1px solid var(--borda);
+    border-radius: 999px; padding: .38rem .9rem; cursor: pointer;
+  }
+  .chip:hover { border-color: #b9b6aa; }
+  .chip[aria-pressed="true"] { background: var(--escuro); border-color: var(--escuro); color: #fff; }
+  .chip .n { opacity: .7; margin-left: .3rem; font-size: .85em; }
+  .resumo { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: .4rem 0 .9rem; color: var(--texto-2); font-size: .92rem; }
+  .limpar { font: inherit; font-size: .92rem; background: none; border: 0; text-decoration: underline; cursor: pointer; color: var(--texto); padding: .2rem; }
+
+  .grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+  .cartao {
+    width: 100%; height: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+    background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); padding: 0; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .cartao:hover { border-color: #b9b6aa; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .miniatura { aspect-ratio: 4 / 3; background: #eceae3; overflow: hidden; border-bottom: 1px solid var(--borda); }
+  .miniatura img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .corpo-cartao { padding: .75rem .85rem .9rem; display: grid; gap: .45rem; }
+  .praticas-cartao { font-weight: 600; font-size: .95rem; line-height: 1.35; }
+  .categoria-cartao { font-size: .85rem; color: var(--texto-2); }
+
+  .selo { display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; font-weight: 600; border-radius: 999px; padding: .18rem .65rem; width: fit-content; white-space: nowrap; }
+  .selo::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+  .selo.bom { color: var(--bom); background: var(--bom-fundo); }
+  .selo.parcial { color: var(--parcial); background: var(--parcial-fundo); }
+  .selo.nao { color: var(--nao); background: var(--nao-fundo); }
+
+  .sem-imagem { width: 100%; height: 100%; display: grid; place-items: center; text-align: center; padding: 1rem; color: var(--texto-2); font-size: .85rem; }
+  .vazio { padding: 2rem; text-align: center; color: var(--texto-2); background: var(--superficie); border: 1px dashed var(--borda); border-radius: var(--raio); }
+
+  /* Detalhe */
+  dialog {
+    border: 0; padding: 0; border-radius: 14px; width: min(1180px, 96vw); height: min(860px, 94vh); max-height: 94vh;
+    background: var(--superficie); color: var(--texto); overflow: hidden;
+  }
+  dialog::backdrop { background: rgba(20, 22, 20, .55); }
+  .detalhe { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); height: 100%; }
+  .detalhe-imagem { background: #e9eef1; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 1rem; }
+  .detalhe-imagem img { max-width: 100%; height: auto; display: block; border-radius: 6px; background: #fff; }
+  .detalhe-imagem a { display: block; }
+  .detalhe-texto { overflow: auto; padding: 1.2rem 1.5rem 2rem; }
+  .barra { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .8rem; }
+  .botoes { display: flex; gap: .4rem; }
+  .botao { font: inherit; background: var(--superficie); border: 1px solid var(--borda); border-radius: 8px; padding: .35rem .8rem; cursor: pointer; color: var(--texto); }
+  .botao:hover { border-color: #b9b6aa; }
+  .botao:disabled { opacity: .4; cursor: default; }
+  .detalhe h2 { font-size: 1.35rem; line-height: 1.3; margin: 0 0 .3rem; }
+  .meta { font-size: .9rem; color: var(--texto-2); margin: 0 0 1.2rem; }
+  .detalhe h3 { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-2); margin: 1.3rem 0 .35rem; }
+  .detalhe p { margin: 0; }
+  .detalhe blockquote { margin: 0; padding: .1rem 0 .1rem 1rem; border-left: 3px solid var(--borda); color: var(--texto-2); }
+  .projeto-codigo { font-weight: 700; }
+  .rodape-detalhe { margin-top: 1.6rem; font-size: .8rem; color: var(--texto-2); }
+
+  /* Como foi feito */
+  .texto { max-width: 48rem; }
+  .texto h2 { font-size: 1.35rem; margin: 2rem 0 .6rem; }
+  .texto h2:first-child { margin-top: .5rem; }
+  .texto p, .texto li { color: #2b2c28; }
+  .tabela { width: 100%; border-collapse: collapse; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); overflow: hidden; font-size: .95rem; }
+  .tabela th, .tabela td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--borda); vertical-align: top; }
+  .tabela th { background: #f0eee8; font-weight: 600; }
+  .tabela tr:last-child td { border-bottom: 0; }
+  .tabela td.num { text-align: right; white-space: nowrap; }
+  .praticas-categoria { display: block; margin-top: .35rem; font-size: .85rem; color: var(--texto-2); }
+
+  footer { border-top: 1px solid var(--borda); padding: 1.5rem 0 2.5rem; color: var(--texto-2); font-size: .88rem; }
+
+  @media (max-width: 820px) {
+    .detalhe { display: block; overflow: auto; }
+    .detalhe-imagem { height: 48vh; }
+    .detalhe-texto { overflow: visible; }
+    dialog { height: 94vh; }
+  }
+  @media (max-width: 560px) {
+    .numeros { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cartao, .chip { transition: border-color .15s, box-shadow .15s; }
+  }
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="pagina">
+  <header class="topo">
+    <p class="sobretitulo">Catálogo de exemplos · Interação Humano-Computador</p>
+    <h1>Linguagem Simples na prática</h1>
+    <p class="lead">Telas criadas por estudantes em projetos da disciplina, analisadas com o Guia de Linguagem Simples da ABEP-TIC. Veja o que funcionou e o que poderia melhorar.</p>
+    <ul class="definicao" aria-label="O que é Linguagem Simples">
+      <li>A pessoa consegue <strong>encontrar</strong> o que precisa,</li>
+      <li><strong>entender</strong> o que encontrou</li>
+      <li>e <strong>usar</strong> a informação</li>
+    </ul>
+    <dl class="numeros">
+      <div><dt>exemplos</dt><dd id="n-exemplos">–</dd></div>
+      <div><dt>bons exemplos</dt><dd id="n-bons">–</dd></div>
+      <div><dt>projetos analisados</dt><dd id="n-projetos">–</dd></div>
+    </dl>
+
+    <div class="abas" role="tablist" aria-label="Seções do catálogo">
+      <button role="tab" id="aba-exemplos" aria-controls="painel-exemplos" aria-selected="true">Exemplos</button>
+      <button role="tab" id="aba-como" aria-controls="painel-como" aria-selected="false" tabindex="-1">Como foi feito</button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section id="painel-exemplos" role="tabpanel" aria-labelledby="aba-exemplos">
+      <div class="filtros">
+        <fieldset id="filtro-resultado"><legend>Resultado</legend></fieldset>
+        <fieldset id="filtro-categoria"><legend>Categoria</legend></fieldset>
+      </div>
+      <div class="resumo">
+        <p id="contagem" aria-live="polite" style="margin:0"></p>
+        <button class="limpar" id="limpar" type="button">Limpar filtros</button>
+      </div>
+      <ul class="grade" id="grade"></ul>
+    </section>
+
+    <section id="painel-como" role="tabpanel" aria-labelledby="aba-como" hidden>
+      <div class="texto" id="como-foi-feito"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Catálogo elaborado como parte de um Trabalho de Conclusão de Curso em Ciência da Computação na Universidade Federal Fluminense (UFF). Práticas de referência: ABEP-TIC, <a href="https://abep-tic.org.br/wp-content/uploads/2023/04/Guia-Abep-5oVersao-Final-1.pdf">Guia de uso da linguagem simples para apresentação de serviços públicos</a> (2022).</p>
+  </footer>
+</div>
+
+<dialog id="detalhe" aria-labelledby="detalhe-titulo">
+  <div class="detalhe">
+    <div class="detalhe-imagem" id="detalhe-imagem"></div>
+    <div class="detalhe-texto">
+      <div class="barra">
+        <span id="detalhe-selo"></span>
+        <div class="botoes">
+          <button class="botao" id="anterior" type="button" aria-label="Exemplo anterior">‹</button>
+          <button class="botao" id="proximo" type="button" aria-label="Próximo exemplo">›</button>
+          <button class="botao" id="fechar" type="button">Fechar</button>
+        </div>
+      </div>
+      <h2 id="detalhe-titulo"></h2>
+      <p class="meta" id="detalhe-meta"></p>
+
+      <h3>Prática do guia</h3>
+      <p id="detalhe-pratica"></p>
+
+      <h3>Análise da tela</h3>
+      <p id="detalhe-analise"></p>
+
+      <h3>O que o grupo afirmou</h3>
+      <blockquote><p id="detalhe-afirmacao"></p></blockquote>
+
+      <h3>Projeto</h3>
+      <p id="detalhe-projeto"></p>
+
+      <p class="rodape-detalhe" id="detalhe-registro"></p>
+    </div>
+  </div>
+</dialog>
+
+<script src="dados.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  // ---------------------------------------------------------------
+  // Regras de seleção (iguais às descritas no TCC, Seção "Catálogo")
+  // Colunas da planilha: A Grupo · B Aplicação da técnica · C Evidências do
+  // uso da técnica · D Corretude · E Evidências da corretude · F Descrição da
+  // evidência de corretude · G Prática de LS · H Aplicada ou Não Aplicada ·
+  // I Categoria da corretude
+  // ---------------------------------------------------------------
+  var COL = { grupo: 0, aplicacao: 1, afirmacao: 2, corretude: 3, imagem: 4, analise: 5, pratica: 6, aplicada: 7, categoria: 8 };
+  var IMAGENS = "evidencias/"; // evidencias/<período>/<arquivo da coluna E>
+
+  var RESULTADOS = [
+    { id: "bom",     corretude: "Aplicou corretamente",     selo: "Bom exemplo",   texto: "O que o grupo declarou aparece nas telas e a prática do guia está atendida para a persona do projeto." },
+    { id: "parcial", corretude: "Aplicou parcialmente",     selo: "Pode melhorar", texto: "A prática aparece em parte: está atendida em algumas telas ou elementos, mas não em outros, ou atende a uma prática citada e viola outra relacionada." },
+    { id: "nao",     corretude: "Não aplicou corretamente", selo: "Não aplicou",   texto: "A tela mostra o oposto do que foi declarado, ou a prática citada não aparece no protótipo." }
+  ];
+  var CATEGORIAS = [
+    { nome: "Textos e botões diretos",              texto: "Frases curtas, mensagens claras e botões que dizem o que fazem." },
+    { nome: "Vocabulário acessível",                texto: "Palavras do dia a dia, sem jargões, estrangeirismos, siglas ou termos técnicos sem explicação para o público do projeto." },
+    { nome: "Organização e destaque da informação", texto: "Hierarquia visual, informação mais importante primeiro, listas, ilustrações e poucas escolhas por tela." },
+    { nome: "Orientação e retorno ao usuário",      texto: "Indicação do estado do sistema e do progresso, confirmações, ajuda e apoio para evitar ou corrigir erros." }
+  ];
+  var NAO_VERIFICAVEL = "Não verificável no protótipo";
+  var NAO_E_PRATICA = "Não é prática de LS";
+
+  var P = window.PLANILHA;
+  var porCorretude = {};
+  RESULTADOS.forEach(function (r) { porCorretude[r.corretude] = r; });
+  var nomesCategorias = CATEGORIAS.map(function (c) { return c.nome; });
+
+  function temImagem(v) { return typeof v === "string" && /\.png$/i.test(v.trim()); }
+
+  // Práticas citadas na coluna G, reconhecidas pelos mesmos trechos que a
+  // aba "Análise geral" usa nas fórmulas CONT.SE, na ordem em que aparecem.
+  function praticasCitadas(texto) {
+    var t = String(texto || "").toLowerCase();
+    return P.praticas
+      .map(function (p) { return { nome: p.nome, pos: t.indexOf(p.trecho.toLowerCase()) }; })
+      .filter(function (p) { return p.pos >= 0; })
+      .sort(function (a, b) { return a.pos - b.pos; })
+      .map(function (p) { return p.nome; });
+  }
+
+  // ---------- Montagem dos exemplos ----------
+  var todas = [], exemplos = [], grupos = {}, gruposComExemplo = {};
+  var fora = { naoPratica: 0, naoVerificavel: 0, semImagem: 0 };
+  Object.keys(P.abas).forEach(function (periodo) {
+    P.abas[periodo].linhas.forEach(function (l) {
+      var v = l.valores;
+      todas.push(v);
+      grupos[v[COL.grupo]] = periodo;
+      var r = porCorretude[v[COL.corretude]];
+      if (v[COL.categoria] === NAO_E_PRATICA) { fora.naoPratica++; return; }
+      if (!r || v[COL.corretude] === NAO_VERIFICAVEL || nomesCategorias.indexOf(v[COL.categoria]) < 0) { fora.naoVerificavel++; return; }
+      if (!temImagem(v[COL.imagem])) { fora.semImagem++; return; }
+      var arquivo = v[COL.imagem].trim();
+      exemplos.push({
+        id: arquivo.replace(/\.png$/i, ""),
+        periodo: periodo,
+        linha: l.linha,
+        v: v,
+        resultado: r,
+        praticas: praticasCitadas(v[COL.pratica]),
+        imagem: IMAGENS + periodo + "/" + arquivo
+      });
+      gruposComExemplo[v[COL.grupo]] = true;
+    });
+  });
+
+  function contar(lista, f) { return lista.filter(f).length; }
+  var nGrupos = Object.keys(grupos).length;
+  var nGruposComExemplo = Object.keys(gruposComExemplo).length;
+
+  document.getElementById("n-exemplos").textContent = exemplos.length;
+  document.getElementById("n-bons").textContent = contar(exemplos, function (e) { return e.resultado.id === "bom"; });
+  document.getElementById("n-projetos").textContent = nGrupos;
+
+  // ---------- Utilidades ----------
+  function el(tag, attrs, filhos) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "texto") n.textContent = attrs[k];
+      else if (k === "classe") n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    });
+    (filhos || []).forEach(function (f) { if (f) n.appendChild(typeof f === "string" ? document.createTextNode(f) : f); });
+    return n;
+  }
+  function selo(r) { return el("span", { classe: "selo " + r.id, texto: r.selo }); }
+  function titulo(e) { return e.praticas.length ? e.praticas.join(" · ") : String(e.v[COL.pratica]); }
+  function imagem(e, classe) {
+    var img = el("img", { src: e.imagem, alt: "Tela do projeto " + e.v[COL.grupo] + " usada como evidência " + e.id, loading: "lazy" });
+    if (classe) img.className = classe;
+    img.addEventListener("error", function () {
+      var aviso = el("div", { classe: "sem-imagem", texto: "Imagem não encontrada: " + e.imagem });
+      img.replaceWith(aviso);
+    });
+    return img;
+  }
+
+  // ---------- Filtros ----------
+  var filtro = { resultado: null, categoria: null };
+  function botoesFiltro(caixa, chave, opcoes) {
+    var todos = el("button", { classe: "chip", type: "button", "aria-pressed": "true", texto: "Todos" });
+    todos.dataset.valor = "";
+    caixa.appendChild(todos);
+    opcoes.forEach(function (o) {
+      var b = el("button", { classe: "chip", type: "button", "aria-pressed": "false" }, [o.rotulo, el("span", { classe: "n", "aria-hidden": "true", texto: String(o.n) })]);
+      b.setAttribute("aria-label", o.rotulo + ", " + o.n + " exemplos");
+      b.dataset.valor = o.valor;
+      caixa.appendChild(b);
+    });
+    caixa.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button"); if (!b) return;
+      filtro[chave] = b.dataset.valor || null;
+      atualizarFiltros(); desenhar();
+    });
+  }
+  botoesFiltro(document.getElementById("filtro-resultado"), "resultado", RESULTADOS.map(function (r) {
+    return { valor: r.id, rotulo: r.selo, n: contar(exemplos, function (e) { return e.resultado.id === r.id; }) };
+  }));
+  botoesFiltro(document.getElementById("filtro-categoria"), "categoria", CATEGORIAS.map(function (c) {
+    return { valor: c.nome, rotulo: c.nome, n: contar(exemplos, function (e) { return e.v[COL.categoria] === c.nome; }) };
+  }));
+  function atualizarFiltros() {
+    [["filtro-resultado", "resultado"], ["filtro-categoria", "categoria"]].forEach(function (par) {
+      Array.prototype.forEach.call(document.getElementById(par[0]).querySelectorAll("button"), function (b) {
+        b.setAttribute("aria-pressed", String((b.dataset.valor || null) === filtro[par[1]]));
+      });
+    });
+  }
+  document.getElementById("limpar").addEventListener("click", function () {
+    filtro.resultado = null; filtro.categoria = null; atualizarFiltros(); desenhar();
+  });
+
+  // ---------- Grade ----------
+  var visiveis = [];
+  function desenhar() {
+    visiveis = exemplos.filter(function (e) {
+      return (!filtro.resultado || e.resultado.id === filtro.resultado) &&
+             (!filtro.categoria || e.v[COL.categoria] === filtro.categoria);
+    });
+    var grade = document.getElementById("grade");
+    grade.innerHTML = "";
+    document.getElementById("contagem").textContent = visiveis.length + " de " + exemplos.length + " exemplos";
+    document.getElementById("limpar").hidden = !filtro.resultado && !filtro.categoria;
+    if (!visiveis.length) {
+      grade.appendChild(el("li", { classe: "vazio", texto: "Nenhum exemplo com esses filtros." }));
+      return;
+    }
+    visiveis.forEach(function (e, i) {
+      var botao = el("button", { classe: "cartao", type: "button", "data-id": e.id }, [
+        el("div", { classe: "miniatura" }, [imagem(e)]),
+        el("div", { classe: "corpo-cartao" }, [
+          selo(e.resultado),
+          el("span", { classe: "praticas-cartao", texto: titulo(e) }),
+          el("span", { classe: "categoria-cartao", texto: e.v[COL.categoria] })
+        ])
+      ]);
+      botao.addEventListener("click", function () { abrir(i); });
+      grade.appendChild(el("li", null, [botao]));
+    });
+  }
+
+  // ---------- Detalhe ----------
+  var dialogo = document.getElementById("detalhe");
+  var atual = -1;
+  function preencherProjeto(codigo, periodo) {
+    var caixa = document.getElementById("detalhe-projeto");
+    caixa.innerHTML = "";
+    caixa.appendChild(el("span", { classe: "projeto-codigo", texto: codigo }));
+    caixa.appendChild(document.createTextNode(" · período " + periodo));
+  }
+  function mostrar(i) {
+    atual = i;
+    var e = visiveis[i];
+    var caixaImg = document.getElementById("detalhe-imagem");
+    caixaImg.innerHTML = "";
+    var img = imagem(e);
+    img.removeAttribute("loading");
+    caixaImg.appendChild(el("a", { href: e.imagem, target: "_blank", rel: "noopener", title: "Abrir a imagem em tamanho original" }, [img]));
+    var s = document.getElementById("detalhe-selo"); s.innerHTML = ""; s.appendChild(selo(e.resultado));
+    document.getElementById("detalhe-titulo").textContent = titulo(e);
+    var mesmos = visiveis; // posição dentro da lista filtrada
+    document.getElementById("detalhe-meta").textContent = e.v[COL.categoria] + " · exemplo " + (i + 1) + " de " + mesmos.length;
+    document.getElementById("detalhe-pratica").textContent = e.v[COL.pratica];
+    document.getElementById("detalhe-analise").textContent = e.v[COL.analise];
+    document.getElementById("detalhe-afirmacao").textContent = e.v[COL.afirmacao];
+    preencherProjeto(e.v[COL.grupo], e.periodo);
+    document.getElementById("detalhe-registro").textContent = "Evidência " + e.id + " · " + e.v[COL.corretude];
+    document.getElementById("anterior").disabled = i === 0;
+    document.getElementById("proximo").disabled = i === visiveis.length - 1;
+    document.querySelector(".detalhe-texto").scrollTop = 0;
+    document.querySelector(".detalhe").scrollTop = 0;
+    caixaImg.scrollTop = 0;
+    if (location.hash !== "#" + e.id) history.replaceState(null, "", "#" + e.id);
+  }
+  var origemFoco = null;
+  function abrir(i) {
+    origemFoco = document.activeElement;
+    mostrar(i);
+    if (!dialogo.open) dialogo.showModal();
+    document.getElementById("fechar").focus({ preventScroll: true });
+    document.querySelector(".detalhe").scrollTop = 0;
+  }
+  function fechar() { if (dialogo.open) dialogo.close(); }
+  dialogo.addEventListener("close", function () {
+    history.replaceState(null, "", location.pathname + location.search);
+    var e = visiveis[atual];
+    var alvo = e && document.querySelector('.cartao[data-id="' + e.id + '"]');
+    (alvo || origemFoco || document.body).focus();
+  });
+  dialogo.addEventListener("click", function (ev) { if (ev.target === dialogo) fechar(); });
+  document.getElementById("fechar").addEventListener("click", fechar);
+  document.getElementById("anterior").addEventListener("click", function () { if (atual > 0) mostrar(atual - 1); });
+  document.getElementById("proximo").addEventListener("click", function () { if (atual < visiveis.length - 1) mostrar(atual + 1); });
+  dialogo.addEventListener("keydown", function (ev) {
+    if (ev.key === "ArrowLeft" && atual > 0) mostrar(atual - 1);
+    if (ev.key === "ArrowRight" && atual < visiveis.length - 1) mostrar(atual + 1);
+  });
+
+  // ---------- Abas ----------
+  var abas = [document.getElementById("aba-exemplos"), document.getElementById("aba-como")];
+  function selecionarAba(alvo, focar) {
+    abas.forEach(function (a) {
+      var sel = a === alvo;
+      a.setAttribute("aria-selected", String(sel));
+      a.tabIndex = sel ? 0 : -1;
+      document.getElementById(a.getAttribute("aria-controls")).hidden = !sel;
+    });
+    if (focar) alvo.focus();
+  }
+  abas.forEach(function (a, i) {
+    a.addEventListener("click", function () {
+      selecionarAba(a);
+      history.replaceState(null, "", i === 1 ? "#como-foi-feito" : location.pathname + location.search);
+    });
+    a.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") { selecionarAba(abas[1 - i], true); ev.preventDefault(); }
+    });
+  });
+
+  // ---------- Como foi feito ----------
+  function montarComoFoiFeito() {
+    var c = document.getElementById("como-foi-feito");
+    var nPeriodos = Object.keys(P.abas).length;
+    var periodos = Object.keys(P.abas).slice().sort();
+    function p(t) { c.appendChild(el("p", { texto: t })); }
+    function h(t) { c.appendChild(el("h2", { texto: t })); }
+
+    h("De onde vêm os exemplos");
+    p("Os exemplos vêm de " + nGrupos + " projetos desenvolvidos por estudantes dos cursos de Sistemas de Informação e Ciência da Computação na disciplina de Interação Humano-Computador da Universidade Federal Fluminense, nos períodos letivos " +
+      periodos.slice(0, -1).join(", ") + " e " + periodos[periodos.length - 1] + ". Em todos esses períodos, a Linguagem Simples foi apresentada em aula e incluída como requisito do projeto prático, que teve como tema saúde digital e bem-estar.");
+    p("O modelo de relatório da disciplina tem uma seção sobre Linguagem Simples, na qual cada grupo descreve como aplicou a técnica. Cada declaração do grupo foi registrada como uma evidência e conferida nas telas do protótipo apresentadas no relatório. A adequação foi avaliada considerando a persona definida pelo próprio grupo: um termo técnico pode ser adequado para um público especializado, mas não para o público descrito no projeto.");
+    p("A referência para as práticas é o Guia de uso da linguagem simples para apresentação de serviços públicos, da ABEP-TIC, o mesmo apresentado aos estudantes durante a disciplina.");
+
+    h("O que significam os selos");
+    var t1 = el("table", { classe: "tabela" });
+    t1.appendChild(el("thead", null, [el("tr", null, [el("th", { texto: "Selo" }), el("th", { texto: "Quando é usado" }), el("th", { texto: "Exemplos" })])]));
+    var b1 = el("tbody");
+    RESULTADOS.forEach(function (r) {
+      b1.appendChild(el("tr", null, [
+        el("td", null, [selo(r)]),
+        el("td", { texto: r.texto }),
+        el("td", { classe: "num", texto: String(contar(exemplos, function (e) { return e.resultado.id === r.id; })) })
+      ]));
+    });
+    t1.appendChild(b1); c.appendChild(t1);
+    p("");
+    p("Os exemplos que podem melhorar e os não aplicados foram mantidos de propósito: ver, lado a lado, o que funcionou e o que poderia ser melhor em telas parecidas ajuda a perceber a diferença entre declarar e aplicar uma prática.");
+
+    h("O que significam as categorias");
+    p("As categorias agrupam as práticas do Guia de Linguagem Simples da ABEP-TIC citadas nas evidências, conforme o aspecto da tela a que se referem. O guia organiza as práticas pelo tipo de material produzido, como textos, gráficos e interfaces web; em uma tela de aplicativo, esses materiais se misturam, e práticas de partes diferentes do guia tratam do mesmo aspecto.");
+    var t2 = el("table", { classe: "tabela" });
+    t2.appendChild(el("thead", null, [el("tr", null, [el("th", { texto: "Categoria" }), el("th", { texto: "O que é observado na tela" }), el("th", { texto: "Exemplos" })])]));
+    var b2 = el("tbody");
+    CATEGORIAS.forEach(function (cat) {
+      // Práticas do guia agrupadas na categoria (aba "Análise geral" da planilha)
+      var praticas = P.praticas.filter(function (pr) { return pr.grupo === cat.nome; }).map(function (pr) { return pr.nome; });
+      b2.appendChild(el("tr", null, [
+        el("td", { texto: cat.nome }),
+        el("td", null, [
+          el("span", { texto: cat.texto }),
+          el("span", { classe: "praticas-categoria", texto: "Práticas do guia: " + praticas.join("; ") + "." })
+        ]),
+        el("td", { classe: "num", texto: String(contar(exemplos, function (e) { return e.v[COL.categoria] === cat.nome; })) })
+      ]));
+    });
+    t2.appendChild(b2); c.appendChild(t2);
+
+    h("Quais evidências entraram no catálogo");
+    p("Foram registradas " + todas.length + " evidências de Linguagem Simples nos " + nGrupos + " relatórios. O catálogo reúne as " + exemplos.length +
+      " que têm a imagem da tela e foram classificadas como aplicadas corretamente, parcialmente ou não aplicadas. Ficaram de fora " +
+      (todas.length - exemplos.length) + " evidências: " +
+      fora.naoVerificavel + " não verificáveis no protótipo, porque o relatório não trazia a tela correspondente ou porque a declaração tratava do processo de projeto e não da interface; " +
+      fora.naoPratica + " que não descreviam uma prática de Linguagem Simples, como a escolha do tamanho dos botões" +
+      (fora.semImagem ? "; e " + fora.semImagem + " classificadas a partir da avaliação feita pelo próprio grupo, mas sem uma tela no relatório que pudesse ilustrá-las." : ".") );
+    var semEx = nGrupos - nGruposComExemplo;
+    p("Os exemplos vêm de " + nGruposComExemplo + " dos " + nGrupos + " projetos." + (semEx ? " " + semEx + (semEx === 1 ? " projeto ficou" : " projetos ficaram") + " sem exemplos porque nenhuma de suas evidências tinha uma tela que pudesse ser conferida." : ""));
+    p("Cada exemplo mostra o texto registrado na planilha de análise, sem alterações: a prática do guia (indicando se foi aplicada, aplicada em parte ou não aplicada), a análise da tela e o trecho do relatório em que o grupo afirma ter usado a Linguagem Simples, com a página.");
+
+    h("Cuidados de privacidade");
+    p("Os projetos são identificados apenas por códigos: a letra indica o período letivo e o número indica o grupo. Os textos do catálogo não trazem nomes de estudantes. As telas são mostradas somente para fins de ensino.");
+
+    h("Como usar em sala");
+    p("Uma sugestão é apresentar dois exemplos parecidos, um com o selo Bom exemplo e outro com o selo Pode melhorar, e pedir que a turma identifique a diferença antes de ver a análise.");
+  }
+  montarComoFoiFeito();
+
+  // ---------- Endereço (links diretos) ----------
+  function lerEndereco() {
+    var hash = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (hash === "como-foi-feito") { selecionarAba(abas[1]); return; }
+    if (!hash) return;
+    var i = visiveis.findIndex(function (e) { return e.id === hash; });
+    if (i < 0) { filtro.resultado = null; filtro.categoria = null; atualizarFiltros(); desenhar(); i = visiveis.findIndex(function (e) { return e.id === hash; }); }
+    if (i >= 0) { selecionarAba(abas[0]); abrir(i); }
+  }
+
+  desenhar();
+  lerEndereco();
+  window.addEventListener("hashchange", function () {
+    var id = location.hash.replace(/^#/, "");
+    if (dialogo.open && visiveis[atual] && visiveis[atual].id === id) return;
+    if (!id) { fechar(); return; }
+    lerEndereco();
+  });
+})();
+</script>
+</body>
+</html>
